@@ -1,0 +1,38 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Listado de Preguntas</h2>
+        <button class="btn btn-primary" routerLink="/insertar">Nueva Pregunta</button>
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Enunciado</th>
+                <th>Orden</th>
+                <th>Peso</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (pregunta of preguntas; track pregunta.id) {
+            <tr>
+                <td>{{ pregunta.id }}</td>
+                <td>{{ pregunta.enunciado }}</td>
+                <td>{{ pregunta.orden }}</td>
+                <td>{{ pregunta.peso }}</td>
+                <td>{{ pregunta.descripcion }}</td>
+                <td class="text-center">
+                    <button class="btn btn-sm btn-warning me-2" [routerLink]="['/editar', pregunta.id]">Editar</button>
+                    <button class="btn btn-sm btn-danger" (click)="eliminarPregunta(pregunta.id)">Eliminar</button>
+                </td>
+            </tr>
+            } @empty {
+            <tr>
+                <td colspan="6" class="text-center">No hay preguntas registradas.</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

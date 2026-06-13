@@ -1,0 +1,48 @@
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-warning">
+            <h3>Editar Pregunta</h3>
+        </div>
+        <div class="card-body">
+            <form [formGroup]="frmPregunta" (ngSubmit)="guardar()">
+                
+                <div class="mb-3">
+                    <label class="form-label">Enunciado</label>
+                    <input type="text" class="form-control" formControlName="enunciado">
+                    @if (frmPregunta.get('enunciado')?.invalid && frmPregunta.get('enunciado')?.touched) {
+                        <div class="text-danger mt-1">El enunciado es obligatorio.</div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Orden</label>
+                    <input type="number" class="form-control" formControlName="orden">
+                    @if (frmPregunta.get('orden')?.invalid && frmPregunta.get('orden')?.touched) {
+                        <div class="text-danger mt-1">El orden es obligatorio.</div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Peso</label>
+                    <input type="number" class="form-control" formControlName="peso" step="0.01">
+                    @if (frmPregunta.get('peso')?.invalid && frmPregunta.get('peso')?.touched) {
+                        <div class="text-danger mt-1">El peso es obligatorio.</div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Descripción</label>
+                    <textarea class="form-control" formControlName="descripcion" rows="3"></textarea>
+                    @if (frmPregunta.get('descripcion')?.invalid && frmPregunta.get('descripcion')?.touched) {
+                        <div class="text-danger mt-1">La descripción es obligatoria.</div>
+                    }
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success" [disabled]="frmPregunta.invalid">Actualizar</button>
+                    <button type="button" class="btn btn-secondary" routerLink="/">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
